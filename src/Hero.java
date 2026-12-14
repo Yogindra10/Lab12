@@ -1,4 +1,43 @@
-package PACKAGE_NAME;
+public class Hero extends GameCharacter {
+    private int heroID;
+    private String heroClass;
 
-public class Hero {
+    public Hero(String name, int level, String heroClass, int heroID) {
+        super(name, level);
+
+        if (heroClass.equals("Warrior") || heroClass.equals("Mage")) {
+            this.heroClass = heroClass;
+        } else {
+            this.heroClass = "Warrior";
+        }
+
+        this.heroID = heroID;
+    }
+
+    public int getHeroID() {
+        return heroID;
+    }
+
+    public String getHeroClass() {
+        return heroClass;
+    }
+
+    @Override
+    public String getRole() {
+        return heroClass;
+    }
+
+    @Override
+    public int attack(int power) {
+        return super.attack(power) * 2;
+    }
+
+    public String useSpecial() {
+        return getName() + " has no special move.";
+    }
+
+    @Override
+    public String toString() {
+        return "#" + heroID + " " + super.toString();
+    }
 }
